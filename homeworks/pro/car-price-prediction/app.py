@@ -2,13 +2,15 @@ import streamlit as st
 import pickle
 import pandas as pd
 import numpy as np
+from pathlib import Path
 
 from preprocessing import predict
 
-
 @st.cache_resource
 def load_models():
-    with open("car_price_model.pickle", "rb") as f:
+    model_path = Path(__file__).resolve().parent / "car_price_model.pickle"
+
+    with open(model_path, "rb") as f:
         return pickle.load(f)
 
 
